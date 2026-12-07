@@ -1,13 +1,42 @@
-SolidWorks MCP Distribution License
+Cloud CAD AI MCP for SOLIDWORKS – Distribution License
 
-Copyright (c) 2026 Cad Workflow Manager
+Copyright (c) 2024-2026 Arindam Bhowmik, trading as Cloud CAD AI (cloudcadai.com). All rights reserved.
 
-This repository distributes the SolidWorks MCP server. It is a public distribution repository. The server source is not published here, and this license is not an open-source license.
+This repository distributes Cloud CAD AI MCP for SOLIDWORKS (the "Software"). It is a public distribution repository. The server source code is not published here, and this license is not an open-source license.
 
-You may download the official GitHub Release of this repository and install and run that build on your own computers.
+1. Permitted use
+   a. You may download the official GitHub Release of this repository, or the build from your cloudcadai.com account, and install and run it on computers you own or control.
+   b. You may copy the skill files under skills/ into the skill folders of Claude, Codex, Cursor or other compatible AI clients, solely for use with the installed Software.
 
-You may copy the skill files under skills/ into the skill folders of Cursor, Claude, and Codex so those clients can use them with the installed server.
+2. Trial and subscription
+   The Software includes a free trial. Continued use after the trial requires an active paid subscription purchased through the Software or cloudcadai.com. Each subscription seat covers the number of machines stated at purchase.
 
-No other rights are granted. The server implementation, the installer project, and the product repository stay with Cad Workflow Manager.
+3. Restrictions
+   You may not:
+   a. sell, sublicense, rent, redistribute or publicly host the Software or its installer;
+   b. reverse engineer, decompile, disassemble or modify the Software, except where applicable law expressly permits it;
+   c. remove, bypass or tamper with licensing, trial or activation checks;
+   d. remove or alter any copyright, trademark or license notices.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.
+4. Ownership
+   No other rights are granted. The Software, the server implementation, the installer, the skill files and all related intellectual property remain the property of Arindam Bhowmik (Cloud CAD AI).
+
+5. Your data
+   Your SOLIDWORKS models stay on your computer. Licensing and usage information is handled as described in the privacy policy at cloudcadai.com.
+
+6. Termination
+   This license ends automatically if you breach it. On termination you must stop using and delete the Software.
+
+7. Trademarks
+   SOLIDWORKS is a registered trademark of Dassault Systèmes SolidWorks Corporation. Claude, Codex and Cursor are trademarks of their respective owners. Cloud CAD AI is not affiliated with or endorsed by these companies.
+
+8. Disclaimer of warranty
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. YOU ARE RESPONSIBLE FOR REVIEWING AND BACKING UP ANY MODELS THE SOFTWARE CREATES OR CHANGES.
+
+9. Limitation of liability
+   TO THE MAXIMUM EXTENT PERMITTED BY LAW, IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL OR CONSEQUENTIAL DAMAGES, INCLUDING LOSS OF DATA, DESIGNS OR PROFITS, ARISING FROM USE OF THE SOFTWARE. TOTAL LIABILITY SHALL NOT EXCEED THE AMOUNT YOU PAID FOR THE SOFTWARE IN THE 12 MONTHS BEFORE THE CLAIM.
+
+10. Governing law
+    This license is governed by the laws of India. Courts in Pune, Maharashtra have exclusive jurisdiction.
+
+Contact: sales@cloudcadai.com
