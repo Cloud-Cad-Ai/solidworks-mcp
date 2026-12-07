@@ -4,6 +4,10 @@
 
 This is a public distribution repository. The C# implementation is not published here. Releases contain the installer. The `skills/` folder contains the companion skills copied from the product.
 
+## Can it turn a 2D drawing, STEP, or STL into editable 3D?
+
+Yes. Ask it to rebuild a native SolidWorks part or assembly from a 2D drawing (or clear orthographic views), or from an open STEP or STL, as feature-based geometry you can edit—not only a single imported body. Quality tracks the prompt and the source: paths, units, critical dimensions, thickness, and design intent all help. Examples are in [EXAMPLES.md](EXAMPLES.md#convert-2d-drawings-and-stepstl-into-3d).
+
 ## Which clients can connect?
 
 Claude Desktop, Claude Code, Cursor, and Codex on the same PC. Each one starts the local exe and talks to it on standard input and output.

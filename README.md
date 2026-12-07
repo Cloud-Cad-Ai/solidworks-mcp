@@ -16,11 +16,13 @@ Ask in the units you already use. The companion skill converts lengths and angle
 
 **Model.** Create and edit the open part: sketches, extrudes, holes, patterns, shells, dimensions, relations, fillets, and sheet metal. Rebuild and save when the step is done.
 
+**Convert into editable 3D.** Turn a 2D drawing (or clear orthographic views) into a native SolidWorks part or assembly. Open a STEP or STL and rebuild it as feature-based SolidWorks geometry you can edit—not only an imported dumb solid. The clearer the source and the prompt, the better the result: dimensions, units, material thickness, design intent, and what must stay parametric all help. Sample conversion prompts are in [EXAMPLES.md](EXAMPLES.md#convert-2d-drawings-and-stepstl-into-3d).
+
 **Inspect.** Read the model before you trust it: mass properties, feature errors, What’s Wrong, interference, section views, a captured view, assembly structure, and the BOM.
 
 **Finish the engineering step.** Export a drawing to PDF or DXF, write STEP from a save, and set units and custom properties. Look up a SolidWorks API member and its signature before the assistant calls it.
 
-The `solidworks-bridge-tool-selection` skill records which calls work through this server. A call that needs a macro waits until you agree. Sample prompts are in [EXAMPLES.md](EXAMPLES.md).
+The `solidworks-bridge-tool-selection` skill records which calls work through this server. A call that needs a macro waits until you agree. More sample prompts are in [EXAMPLES.md](EXAMPLES.md).
 
 ## How a request runs
 
@@ -140,6 +142,10 @@ The server name in the client is `solidworks`.
 > What is wrong with the open part?
 
 > Walk this assembly, extract the BOM, and check for interference.
+
+> From this 2D drawing, build a native SolidWorks part. Use the dimensions on the views; ask me before you invent any missing size.
+
+> Open this STEP (or STL) and rebuild it as editable SolidWorks features. Keep the overall size and main faces; tell me what stays approximate.
 
 > Export the active drawing to PDF.
 
