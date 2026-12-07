@@ -5,7 +5,7 @@ description: "Use before any SolidWorks MCP modeling or assembly work to pick th
 
 # SolidWorks bridge: which call to use
 
-The single home for bridge facts learned from real runs (SOLIDWORKS 2026 via the remote-devices solidworks MCP). Prefer the Use column; the Avoid column failed or misbehaved. The build method (what to model, assembly order, mate schemes) is in `solidworks-assembly-build`. When a run finds a new fact, add it here rather than to another skill.
+The single home for bridge facts learned from real runs (SOLIDWORKS 2026 and 2027 via the SolidWorks MCP). Prefer the Use column; the Avoid column failed or misbehaved. The build method (what to model, assembly order, mate schemes) is in `solidworks-assembly-build`. When a run finds a new fact, add it here rather than to another skill.
 
 Changing an existing named dimension, suppression, delete, or material is `model`, and `model` delete only reports a leftover equation.
 
@@ -22,6 +22,13 @@ Changing an existing named dimension, suppression, delete, or material is `model
 - `MultiSelect2` takes a list of plane handles (objects or live handle id strings); items are passed as `DispatchWrapper`. The wrapper was added because a live list of handles selected nothing.
 - `set_property` does not create file custom properties; `set_custom_properties` does.
 
+## Memory (do not skip)
+- If memory_* tools are listed (even deferred), load them with ToolSearch at the start and load the `engineering-memory` skill.
+- Existing project: call `memory_overview` before the first edit.
+- New part/assembly: right after the FIRST save of the top-level file (assembly, or the part if there is no assembly), call `memory_overview` with no project argument. That stores the model.
+- At the end of the job, one `memory_note` with the engineer's constraints, decisions, findings and failed attempts.
+- Add "Store in memory" as a task in the task list so it can't be forgotten.
+
 ## Session safety
 - Call `active_document` before the first batch and after any error; "RPC server unavailable" means SolidWorks has crashed or hung: ask the user to restart it, then re-read the model state.
 - **A rejected, refused or timed-out call may still have executed.** Re-read the state (feature tree, mate list) before retrying, or you create duplicates.
@@ -34,7 +41,7 @@ Changing an existing named dimension, suppression, delete, or material is `model
 | Template path | app GetUserPreferenceStringValue(8) part, (9) assembly | - |
 | New doc | app NewDocument(template,0,0,0), then set_units(4) for MMGS (own call) | set_units inside a batch |
 | Doc handle | Re-read with active_document after any open, activate or close | Reusing old handles; they go stale |
-| Open file | app OpenDoc(path,1) part or (path,2) assembly, one call at a time | Parallel OpenDoc calls (device timeout); open_or_activate_document (failed on saved files). `OpenDoc6` writes errors and warnings into `WrittenBack`. |
+| Open file | `open_or_activate_document` with path, or app OpenDoc(path,1) / (path,2) one at a time | Parallel OpenDoc calls (device timeout). `OpenDoc6` writes errors and warnings into `WrittenBack`. |
 | Switch doc | app ActivateDoc(title) | ActivateDoc2 (ref param) |
 | Close | app CloseDoc(title) | CloseAllDocuments (refused) |
 | Save | save(path) | save_as inside a batch (refused) |
