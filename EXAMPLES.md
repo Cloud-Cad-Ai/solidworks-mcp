@@ -14,7 +14,7 @@ When several steps are already known, the client can send them together with `ba
 
 ## Convert 2D drawings and STEP/STL into 3D
 
-SolidWorks MCP can rebuild reference geometry as **native, editable SolidWorks features**—from a 2D drawing (or clear orthographic views) and from an open STEP or STL. It is not limited to leaving an import as a single dumb body.
+CloudCAD AI MCP for SolidWorks can rebuild reference geometry as **native, editable SolidWorks features**—from a 2D drawing (or clear orthographic views) and from an open STEP or STL. It is not limited to leaving an import as a single dumb body.
 
 **Better input → better model.** Put as much engineering truth in the prompt (and in the file you point at) as you can:
 

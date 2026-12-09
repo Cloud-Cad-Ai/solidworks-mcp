@@ -41,5 +41,5 @@
 - Companion skills: `cad-design-orchestrator`, `concept-machine-visualizer`, `mechanical-reasoner`, `set-material`, `solidworks`, `solidworks-api`, `solidworks-assembly-build`, `solidworks-bridge-tool-selection`, `solidworks-macro-fallback`, `solidworks-motion-mates`, `solidworks-parametric-assembly-build`, `solidworks-procedure`.
 ## Unreleased
 
-- Public distribution repository for the SolidWorks MCP installer, release notes, and companion skills.
+- Public distribution repository for the CloudCAD AI MCP for SolidWorks installer, release notes, and companion skills.
 - Skills published from the product: `cad-design-orchestrator`, `concept-machine-visualizer`, `mechanical-reasoner`, `set-material`, `solidworks`, `solidworks-api`, `solidworks-assembly-build`, `solidworks-bridge-tool-selection`, `solidworks-hole-wizard`, `solidworks-macro-fallback`, `solidworks-motion-mates`, `solidworks-parametric-assembly-build`, `solidworks-procedure`, `solidworks-sheet-metal-build`, `engineering-memory`.

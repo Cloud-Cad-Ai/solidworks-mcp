@@ -1,12 +1,12 @@
-# SolidWorks MCP
+# CloudCAD AI MCP for SolidWorks
 
 **Control SolidWorks with the AI assistant you already use.**
 
 Connect Claude Desktop, Cursor, or Codex to SolidWorks and automate supported modeling, inspection, and engineering tasks using natural language. The server runs on the same Windows PC as SolidWorks. The installed write policy runs a change without a dialog. [Settings](#settings) shows how to require a Yes/No dialog before a write.
 
-   **[Install SolidWorks MCP](INSTALLATION.md)** · **[Product page, free trial and pricing](https://www.cloudcadai.com/product/solidworks-mcp/)** · **[See Daksh CWM](https://dakshcwm.com/)**
+   **[Install CloudCAD AI MCP for SolidWorks](INSTALLATION.md)** · **[Product page, free trial and pricing](https://www.cloudcadai.com/product/solidworks-mcp/)** · **[See Daksh CWM](https://dakshcwm.com/)**
 
-SolidWorks MCP is a local MCP server. Your assistant starts one process, named `solidworks`, and talks to the open session in plain language. Companion skills tell that assistant which supported call to make.
+CloudCAD AI MCP for SolidWorks is a local MCP server. Your assistant starts one process, named `solidworks`, and talks to the open session in plain language. Companion skills tell that assistant which supported call to make.
 
 This repository publishes the installer, release notes, and companion skills. The server source stays with [Cad Workflow Manager](https://dakshcwm.com/). See [LICENSE](LICENSE).
 
@@ -28,7 +28,7 @@ The `solidworks-bridge-tool-selection` skill records which calls work through th
 
 1. You ask Claude Desktop, Cursor, Codex, or Claude Code in ordinary language.
 2. The assistant calls the local server. One process keeps one session.
-3. With the installed write policy (`trusted`), a write runs without a dialog. Set `WritePolicy` to `approve` in [Settings](#settings) when you want a Yes/No dialog titled SolidWorks MCP. **No** leaves the model unchanged.
+3. With the installed write policy (`trusted`), a write runs without a dialog. Set `WritePolicy` to `approve` in [Settings](#settings) when you want a Yes/No dialog. **No** leaves the model unchanged.
 4. The assistant reads that result, then continues. After a major feature it can capture the view and quote the feature names and mass from the tool result.
 
 Reads such as API lookup can run with SolidWorks closed. Modeling and inspection use the SolidWorks session on that PC.
@@ -50,7 +50,7 @@ Download `CWMSolidWorksMCPSetup.exe` from the Releases page for this repository,
 
 The setup installs for the current user, under `%USERPROFILE%\CloudCadAi\SolidWorksMcp`. By default it registers Claude Desktop, Cursor, and Codex, and copies the companion skills into skill folders that already exist.
 
-   The free trial starts the first time the host runs, with no card required. Pricing and plans are on the [SolidWorks MCP product page](https://www.cloudcadai.com/product/solidworks-mcp/).
+   The free trial starts the first time the host runs, with no card required. Pricing and plans are on the [CloudCAD AI MCP for SolidWorks product page](https://www.cloudcadai.com/product/solidworks-mcp/).
    
 
 Full steps, quiet-install switches, and how to remove the registration are in [INSTALLATION.md](INSTALLATION.md).
@@ -105,7 +105,7 @@ If the key is missing, the host uses `false`.
 
 | Value | What happens |
 |---|---|
-| `approve` | A write shows a Yes/No dialog titled SolidWorks MCP. **No** leaves the model unchanged. |
+| `approve` | A write shows a Yes/No dialog. **No** leaves the model unchanged. |
 | `read-only` | Write tools are refused. `readonly` is the same value. |
 | `trusted` | Write tools run without the dialog. This is the installed value. |
 
@@ -157,7 +157,7 @@ The installed write policy is `trusted`, so the extrude, the save, and the expor
 
 Skills live in [skills/](skills/README.md). They teach the assistant how to drive the open model, look up the API, size a part, build an assembly, and turn a finished conversation into a procedure. The server itself ships in the installer.
 
-The installer copies every published skill into Cursor, Codex, Claude Code, and an existing Claude Desktop Cowork space. Edit skills in the SolidWorks MCP product. The product copies them into this repository.
+The installer copies every published skill into Cursor, Codex, Claude Code, and an existing Claude Desktop Cowork space. Edit skills in the CloudCAD AI MCP for SolidWorks product. The product copies them into this repository.
 
 ## Your files stay on this PC
 
@@ -165,11 +165,11 @@ The host runs on your PC. Startup asks `https://www.cloudcadai.com/wp-json/cwm-m
 
 ## When the job has to run the same way every time
 
-SolidWorks MCP is the conversation with the model that is open.
+CloudCAD AI MCP for SolidWorks is the conversation with the model that is open.
 
 [Daksh CWM](https://dakshcwm.com/) is the workflow product from the same team, for the release work a team repeats: PDF, DXF, and STEP exports, file names, folders, and approvals, on the SolidWorks files you already have. Engineers lay out those steps in a visual builder and run them with a desktop agent.
 
-Use SolidWorks MCP for the model that is open. Use Daksh CWM when those release steps need to run the same way for the whole team.
+Use CloudCAD AI MCP for SolidWorks for the model that is open. Use Daksh CWM when those release steps need to run the same way for the whole team.
 
 **[See Daksh CWM](https://dakshcwm.com/)** · **[Workflow features](https://dakshcwm.com/features/)** · **[Plans](https://dakshcwm.com/pricing/)** · [sales@cloudcadai.com](mailto:sales@cloudcadai.com)
 

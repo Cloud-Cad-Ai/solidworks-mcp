@@ -1,6 +1,6 @@
 # Privacy
 
-SolidWorks MCP runs on your computer. Cursor, Claude Desktop, Claude Code, or Codex starts `CWM.SolidWorks.Mcp.Host.exe` and talks to it through standard input and output. One process keeps one local session.
+CloudCAD AI MCP for SolidWorks runs on your computer. Cursor, Claude Desktop, Claude Code, or Codex starts `CWM.SolidWorks.Mcp.Host.exe` and talks to it through standard input and output. One process keeps one local session.
 
 The server reads and writes the SolidWorks session on that same computer. With the default write policy, a write tool asks you to confirm it in a dialog before it runs.
 

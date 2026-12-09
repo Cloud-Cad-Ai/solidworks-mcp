@@ -26,7 +26,7 @@ The trial starts the first time the host runs. No card is required. When the tri
 
 ## How do new skills show up here?
 
-Skills are added in the SolidWorks MCP product as `skill/<name>/SKILL.md`. The product copies every such folder into `skills/` in this repository, and the installer copies those same folders onto a computer. A skill that exists only in this repository is replaced the next time that copy runs.
+Skills are added in the CloudCAD AI MCP for SolidWorks product as `skill/<name>/SKILL.md`. The product copies every such folder into `skills/` in this repository, and the installer copies those same folders onto a computer. A skill that exists only in this repository is replaced the next time that copy runs.
 
 ## Why are there two release files?
 

@@ -1,6 +1,6 @@
 # Installation
 
-SolidWorks MCP is a Windows desktop program. The download is `CWMSolidWorksMCPSetup.exe` on the GitHub Releases page for this repository. Each release also publishes the SHA-256 of that file. Compare it before you run the setup.
+CloudCAD AI MCP for SolidWorks is a Windows desktop program. The download is `CWMSolidWorksMCPSetup.exe` on the GitHub Releases page for this repository. Each release also publishes the SHA-256 of that file. Compare it before you run the setup.
 
 The setup is per-user. It does not ask for an administrator. Files install under:
 
@@ -14,7 +14,7 @@ These options are selected by default:
 
 | Option | What it does |
 |---|---|
-| SolidWorks MCP Server | Installs the host. Required. |
+| CloudCAD AI MCP for SolidWorks | Installs the host. Required. |
 | Register with Claude Desktop | Writes the `solidworks` server into Claude Desktop's config. |
 | Register with Cursor | Writes the `solidworks` server into `%USERPROFILE%\.cursor\mcp.json`. |
 | Register with Codex | Writes the `solidworks` server into `%USERPROFILE%\.codex\config.toml`. |
@@ -61,7 +61,7 @@ CWM.SolidWorks.Mcp.Host.exe --install-skill
 
 ## Remove
 
-Uninstall SolidWorks MCP from Windows settings. That removes the program folder and, for each option that was installed:
+Uninstall CloudCAD AI MCP for SolidWorks from Windows settings. That removes the program folder and, for each option that was installed:
 
 - the `solidworks` entry from Claude Desktop, Cursor, and Codex
 - each companion skill copied into Cursor, Codex, Claude Code, and Claude Desktop Cowork spaces, including the matching Cowork manifest entries

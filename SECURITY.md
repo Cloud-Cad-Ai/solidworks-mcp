@@ -1,6 +1,6 @@
 # Security policy
 
-Report a vulnerability in the SolidWorks MCP installer, the host, or these published skills through a private security advisory on this GitHub repository.
+Report a vulnerability in the CloudCAD AI MCP for SolidWorks installer, the host, or these published skills through a private security advisory on this GitHub repository.
 
 Please include the release version, the SHA-256 of the installer you ran, and enough detail to reproduce the issue. Do not open a public issue for an unfixed vulnerability.
 
