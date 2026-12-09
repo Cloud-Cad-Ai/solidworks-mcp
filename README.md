@@ -48,7 +48,7 @@ ChatGPT Work calls remote MCP. Use Codex on the PC where SolidWorks is open. Cli
 
 Download `CWMSolidWorksMCPSetup.exe` from the Releases page for this repository, and compare the published SHA-256 before you run it.
 
-The setup installs for the current user, under `%USERPROFILE%\CWM\SolidWorksMcp`. By default it registers Claude Desktop, Cursor, and Codex, and copies the companion skills into skill folders that already exist.
+The setup installs for the current user, under `%USERPROFILE%\CloudCadAi\SolidWorksMcp`. By default it registers Claude Desktop, Cursor, and Codex, and copies the companion skills into skill folders that already exist.
 
    The free trial starts the first time the host runs, with no card required. Pricing and plans are on the [SolidWorks MCP product page](https://www.cloudcadai.com/product/solidworks-mcp/).
    
@@ -59,11 +59,11 @@ Full steps, quiet-install switches, and how to remove the registration are in [I
 
 The setup writes one configuration file beside the host:
 
-`%USERPROFILE%\CWM\SolidWorksMcp\appsettings.json`
+`%USERPROFILE%\CloudCadAi\SolidWorksMcp\appsettings.json`
 
-That folder is also `C:\Users\<your Windows user name>\CWM\SolidWorksMcp`, next to `CWM.SolidWorks.Mcp.Host.exe`.
+That folder is also `C:\Users\<your Windows user name>\CloudCadAi\SolidWorksMcp`, next to `CWM.SolidWorks.Mcp.Host.exe`.
 
-**Find it.** Open File Explorer and paste `%USERPROFILE%\CWM\SolidWorksMcp` into the address bar. The file in that folder is `appsettings.json`.
+**Find it.** Open File Explorer and paste `%USERPROFILE%\CloudCadAi\SolidWorksMcp` into the address bar. The file in that folder is `appsettings.json`.
 
 **Change it.** Right-click `appsettings.json`, choose **Open with**, and pick Notepad (or another text editor). Change only the values in the tables below. Keep the braces, the quotes, and the commas. Save the file.
 

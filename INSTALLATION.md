@@ -4,9 +4,9 @@ SolidWorks MCP is a Windows desktop program. The download is `CWMSolidWorksMCPSe
 
 The setup is per-user. It does not ask for an administrator. Files install under:
 
-`%USERPROFILE%\CWM\SolidWorksMcp`
+`%USERPROFILE%\CloudCadAi\SolidWorksMcp`
 
-That folder holds `CWM.SolidWorks.Mcp.Host.exe`, `appsettings.json`, and the companion skills. The setup does not create a Start menu shortcut. A later release upgrades the previous per-user install in place.
+That folder holds `CWM.SolidWorks.Mcp.Host.exe`, `appsettings.json`, and the companion skills. The setup adds one Start menu shortcut, **CloudCAD AI MCP for SolidWorks Settings**, which opens the settings page. A later release upgrades the previous per-user install in place and keeps the folder already recorded on this PC. Older installs that still live under `%USERPROFILE%\CWM\SolidWorksMcp` (or another recorded path) stay there until you uninstall and install again.
 
 ## What the setup turns on
 
@@ -26,7 +26,7 @@ Quiet install keeps those options on:
 CWMSolidWorksMCPSetup.exe /quiet
 ```
 
-Turn one off with `RegisterClaude=0`, `RegisterCursor=0`, `RegisterCodex=0`, or `InstallSkill=0`.
+Turn one off with `RegisterClaude=0`, `RegisterCursor=0`, `RegisterCodex=0`, or `InstallSkill=0`. Engineering memory stays off unless `EnableMemory=1`. On a first install only, you can pick another folder with `InstallFolder="%USERPROFILE%\CloudCadAi\SolidWorksMcp"`.
 
 ## After install
 
@@ -34,12 +34,12 @@ Reload MCP servers in Cursor, or restart Cursor. Restart Claude Desktop. The ser
 
 The registered command is:
 
-`C:\Users\<user>\CWM\SolidWorksMcp\CWM.SolidWorks.Mcp.Host.exe`
+`C:\Users\<user>\CloudCadAi\SolidWorksMcp\CWM.SolidWorks.Mcp.Host.exe`
 
 Claude Code does not read the Claude Desktop config. Add the same exe yourself:
 
 ```text
-claude mcp add solidworks -- "C:\Users\<user>\CWM\SolidWorksMcp\CWM.SolidWorks.Mcp.Host.exe"
+claude mcp add solidworks -- "C:\Users\<user>\CloudCadAi\SolidWorksMcp\CWM.SolidWorks.Mcp.Host.exe"
 ```
 
 You can register or copy skills again from the installed host:

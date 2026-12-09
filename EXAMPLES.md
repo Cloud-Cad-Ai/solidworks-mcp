@@ -40,7 +40,7 @@ After a major feature, the client can call `capture_view` once and quote feature
 
 ## Shrink the tool list
 
-Cursor sends every enabled tool on each turn. Set `SolidWorksMcp:ToolProfile` to `modeling` in `%USERPROFILE%\CWM\SolidWorksMcp\appsettings.json` when you want part modeling only. Drawings, sheet metal, assembly, BOM, export, and file admin stay hidden.
+Cursor sends every enabled tool on each turn. Set `SolidWorksMcp:ToolProfile` to `modeling` in `%USERPROFILE%\CloudCadAi\SolidWorksMcp\appsettings.json` when you want part modeling only. Drawings, sheet metal, assembly, BOM, export, and file admin stay hidden.
 
 ```json
 {

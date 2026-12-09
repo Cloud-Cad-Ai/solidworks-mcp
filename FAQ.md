@@ -16,7 +16,7 @@ ChatGPT Work cannot use this host. It calls remote MCP and does not read the loc
 
 ## Does the setup need administrator rights?
 
-No. Install and upgrade are per-user, under `%USERPROFILE%\CWM\SolidWorksMcp`.
+No. Install and upgrade are per-user, under `%USERPROFILE%\CloudCadAi\SolidWorksMcp`.
 
 ## What gets sent off this computer?
 
