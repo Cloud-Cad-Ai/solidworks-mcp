@@ -9,12 +9,13 @@
     {
       "name": "solidworks-mcp-skills",
       "description": "Companion skills for the SolidWorks MCP server (Cad Workflow Manager).",
-      "version": "0.1.1",
+      "version": "0.1.3",
       "source": "./",
       "strict": false,
       "skills": [
         "./skills/cad-design-orchestrator",
         "./skills/concept-machine-visualizer",
+        "./skills/engineering-memory",
         "./skills/mechanical-reasoner",
         "./skills/set-material",
         "./skills/solidworks",
