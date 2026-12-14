@@ -140,11 +140,11 @@ If the user forbids a method ("don't use macros", "check each mate before the ne
 Each check is cheap compared with rebuilding a wrong design, and each one has a way to localise its failure. A check that only says FAIL triggers blind retries, which cost more than the diagnosis. Run assembly checks **per sub-assembly first**, then on the parent: a fault found at the lowest level has the fewest suspects, and a fault that appears only at the parent lies between sub-assemblies. The exact CAD calls for each check are in the tool skill.
 
 ### 6.1 Part volume, mass and CG (every custom part)
-**Check:** rebuild with no feature errors; volume within 0.5% of the hand value in `design_state`; CG on the expected side of each plane; mass ÷ volume equals the intended density.
-**Why it's worth it:** one call catches wrong-direction cuts, wrong dimensions, missing features, unit mix-ups and unassigned materials.
+**Check:** rebuild with no feature errors; volume within 0.5% of the hand value in `design_state`; surface area within 0.5% on a revolve; CG on the expected side of each plane; mass ÷ volume equals the intended density.
+**Why it's worth it:** one call catches wrong-direction cuts, wrong dimensions, missing features, unit mix-ups, unassigned materials, and a full-turn revolve that matched volume and stayed open inside.
 **Finding what's wrong:**
 - `mass_properties` is a step at the end of the part batch. Compare that volume and centre of gravity with the expected total. The feature whose volume change differs from its expected change (area × depth; π/4·d²·L) is the culprit. A per-feature volume read is a live call only when the next feature's arguments depend on it.
-- Read the error: about 2× or 0.5× is mid-plane vs one direction; far too much removed is a cut through the part the wrong way; zero change is a cut that missed (wrong side or offset); exactly 1000× is a unit mix-up.
+- Read the error: about 2× or 0.5× is mid-plane vs one direction; far too much removed is a cut through the part the wrong way; zero change is a cut that missed (wrong side or offset); exactly 1000× is a unit mix-up. Surface area high by about twice the half-profile area, with volume already correct, is an unclosed full-turn revolve: rebuild it mid-plane before any later feature.
 - CG moving the wrong way along an axis means the feature is on the wrong side of that plane: check the sketch-plane mapping in `bridge_facts`.
 - With feature errors, read the first erroring feature; later ones usually cascade from it.
 - Wrong density means the material name wasn't matched; such calls often report success anyway.

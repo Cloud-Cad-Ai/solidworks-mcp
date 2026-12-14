@@ -29,12 +29,12 @@ Record each part's frame (which part axis is the main axis) in the README; mates
 
 ## 3. Parts
 Choose methods whose result can be predicted by hand, so a volume check can locate any error:
-- **Revolved parts** (shafts, caps, spacers, simplified bearings and seals): one closed half-profile from the segment table, revolved once. Expected volume = Σ π/4·(D²−d²)·L.
+- **Revolved parts** (shafts, caps, spacers, simplified bearings and seals): one closed half-profile from the segment table, revolved once with the mid-plane full turn in `solidworks-bridge-tool-selection`. Expected volume = Σ π/4·(D²−d²)·L. Expected surface area is the lateral area plus the annular faces. Volume can match while the revolve is still open inside.
 - **Prismatic parts**: sketches centred on the origin, mid-plane extrudes where symmetric, so few position dimensions are needed.
 - **Repeated features**: one seed feature plus a pattern; expected change = n × one instance.
 - **Standard geometry** (involute tooth spaces, keyways, bolt circles, holes on a PCD): generate the sketch points or batch steps from the design state with a small script rather than placing them by hand; reuse the script across parts and jobs.
 - One feature per design intent, renamed after it (`Keyway_K3`, `CoverBolts_10xM6`), so a failing feature is identifiable by name.
-- `mass_properties` is a step in the part batch. Compare volume and centre of gravity in the batch result. After the part: `feature_errors` in that batch, volume within 0.5%, density from mass ÷ volume, custom properties set, `save` with a full path as a step.
+- `mass_properties` is a step in the part batch. Compare volume, surface area, and centre of gravity in the batch result. After the part: `feature_errors` in that batch, volume within 0.5%, surface area within 0.5% on a revolve, density from mass ÷ volume, custom properties set, `save` with a full path as a step. If a later feature fails, re-check this body before changing that feature.
 - Do not put `CloseDoc` and `NewDocument` in the same batch. `CloseDoc` is the next call after you accept the batch result. `NewDocument` is its own call.
 - Overlapping features (bosses running into each other, a sliver left by a cut) are a design conflict: stop and report the proposed change so the design state and documents are updated, instead of quietly resizing in CAD.
 - Simplified stand-ins for purchased parts: list them with the interference they will cause, and replace them with supplier models when those arrive.

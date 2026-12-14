@@ -36,6 +36,7 @@ Changing an existing named dimension, suppression, delete, or material is `model
 - Call `active_document` before the first batch and after any error; "RPC server unavailable" means SolidWorks has crashed or hung: ask the user to restart it, then re-read the model state.
 - **A rejected, refused or timed-out call may still have executed.** Re-read the state (feature tree, mate list) before retrying, or you create duplicates.
 - Pack every allowed step whose arguments you can write now. `$n` inside an invoke arguments JSON array is substituted. At most 32 steps.
+- When a cut, pattern, or hole fails or removes the wrong volume, check the seed body before changing the sketch or the API. Read `mass_properties` (volume and surface area) and `feature_errors`. An unclosed revolve matches volume, reports no feature error, and still breaks every feature after it. A plain hole that patterns on the same axis does not clear that body.
 - The batch refuses CloseDoc and NewDocument together, and it refuses more than one OpenDoc or open_or_activate_document with a path (those count together). CloseDoc is the next call after you accept the batch result. NewDocument is its own call. set_units is its own call. save_as is refused inside a batch; save takes a full path as a step.
 
 ## Documents
