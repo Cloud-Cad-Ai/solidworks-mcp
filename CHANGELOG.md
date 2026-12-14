@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- **Settings → Installation Details** shows the Install ID, license status, and trial expiry in UTC when available. **Copy Install ID** works even when the license service is unreachable.
+- Setup now enables **Engineering memory** by default on installation and upgrade. Use Settings to choose where project memory is stored and how notes are approved.
+
 ## 0.1.1
 
 - Installer `CWMSolidWorksMCPSetup.exe` for host 0.1.1.

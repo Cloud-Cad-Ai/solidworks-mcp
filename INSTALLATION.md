@@ -26,11 +26,15 @@ Quiet install keeps those options on:
 CWMSolidWorksMCPSetup.exe /quiet
 ```
 
-Turn one off with `RegisterClaude=0`, `RegisterCursor=0`, `RegisterCodex=0`, or `InstallSkill=0`. Engineering memory stays off unless `EnableMemory=1`. On a first install only, you can pick another folder with `InstallFolder="%USERPROFILE%\CloudCadAi\SolidWorksMcp"`.
+Turn one off with `RegisterClaude=0`, `RegisterCursor=0`, `RegisterCodex=0`, or `InstallSkill=0`. On a first install only, you can pick another folder with `InstallFolder="%USERPROFILE%\CloudCadAi\SolidWorksMcp"`.
+
+Setup enables **Engineering memory** on installation and upgrade, including quiet installs. No `EnableMemory` switch is needed. You can choose the memory folder and note approval policy in [Settings](README.md#settings).
 
 ## After install
 
 Reload MCP servers in Cursor, or restart Cursor. Restart Claude Desktop. The server name is `solidworks`.
+
+To check your license, open **CloudCAD AI MCP for SolidWorks Settings** from the Start menu. Under **Installation Details**, you can see the license status and trial expiry when available. Use **Copy Install ID** if support asks for your ID. The shortcut works even if your MCP client cannot start the server.
 
 The registered command is:
 

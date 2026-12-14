@@ -7,9 +7,11 @@ This repository distributes Cloud CAD AI MCP for SOLIDWORKS (the "Software"). It
 1. Permitted use
    a. You may download the official GitHub Release of this repository, or the build from your cloudcadai.com account, and install and run it on computers you own or control.
    b. You may copy the skill files under skills/ into the skill folders of Claude, Codex, Cursor or other compatible AI clients, solely for use with the installed Software.
+   c. You must hold any separate licenses required for SOLIDWORKS and your AI client or provider.
 
 2. Trial and subscription
-   The Software includes a free trial. Continued use after the trial requires an active paid subscription purchased through the Software or cloudcadai.com. Each subscription seat covers the number of machines stated at purchase.
+   Eligible users may start a free trial without a payment card. Continued use after the trial requires an active paid subscription. Unless your purchase terms state otherwise, one seat covers one Windows account on one PC. Compatible AI clients running under that account on that PC share the seat.
+   Changing PCs, reinstalling Windows or changing accounts may change your Install ID. Contact support for help transferring a seat. Uninstalling does not cancel a subscription. See TERMS.md and the terms presented at checkout for billing, renewal, cancellation and refund information.
 
 3. Restrictions
    You may not:
@@ -21,8 +23,9 @@ This repository distributes Cloud CAD AI MCP for SOLIDWORKS (the "Software"). It
 4. Ownership
    No other rights are granted. The Software, the server implementation, the installer, the skill files and all related intellectual property remain the property of Arindam Bhowmik (Cloud CAD AI).
 
-5. Your data
-   Your SOLIDWORKS models stay on your computer. Licensing and usage information is handled as described in the privacy policy at cloudcadai.com.
+5. Data and confidentiality
+   The Software operates on local models. It sends the product code, Windows machine ID, Windows user SID, derived Install ID and usage data to the licensing service as described in PRIVACY.md. These persistent identifiers can be linked to a subscription.
+   Your AI client may send prompts, tool results, screenshots and project information to third parties. Use only data you are authorized to share and review your provider's policies before connecting a client.
 
 6. Termination
    This license ends automatically if you breach it. On termination you must stop using and delete the Software.
@@ -30,13 +33,14 @@ This repository distributes Cloud CAD AI MCP for SOLIDWORKS (the "Software"). It
 7. Trademarks
    SOLIDWORKS is a registered trademark of Dassault Systèmes SolidWorks Corporation. Claude, Codex and Cursor are trademarks of their respective owners. Cloud CAD AI is not affiliated with or endorsed by these companies.
 
-8. Disclaimer of warranty
-   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. YOU ARE RESPONSIBLE FOR REVIEWING AND BACKING UP ANY MODELS THE SOFTWARE CREATES OR CHANGES.
+8. Engineering responsibility and disclaimer of warranty
+   The default Trusted mode allows changes without a confirmation dialog. Back up your files before use. AI-generated models, drawings and calculations may be incorrect and are not certified engineering designs. Before release, manufacture or use, you are responsible for independent, qualified review of dimensions, tolerances, materials, safety, compliance and suitability for the intended application.
+   TO THE EXTENT PERMITTED BY LAW, THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
 
 9. Limitation of liability
    TO THE MAXIMUM EXTENT PERMITTED BY LAW, IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL OR CONSEQUENTIAL DAMAGES, INCLUDING LOSS OF DATA, DESIGNS OR PROFITS, ARISING FROM USE OF THE SOFTWARE. TOTAL LIABILITY SHALL NOT EXCEED THE AMOUNT YOU PAID FOR THE SOFTWARE IN THE 12 MONTHS BEFORE THE CLAIM.
 
 10. Governing law
-    This license is governed by the laws of India. Courts in Pune, Maharashtra have exclusive jurisdiction.
+    This license is governed by the laws of India. Courts in Pune, Maharashtra have exclusive jurisdiction, subject to applicable mandatory law. Nothing in this license limits rights or remedies that cannot lawfully be excluded, including mandatory consumer protections.
 
 Contact: sales@cloudcadai.com

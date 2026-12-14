@@ -8,7 +8,7 @@ Connect Claude Desktop, Cursor, or Codex to SolidWorks and automate supported mo
 
 CloudCAD AI MCP for SolidWorks is a local MCP server. Your assistant starts one process, named `solidworks`, and talks to the open session in plain language. Companion skills tell that assistant which supported call to make.
 
-This repository publishes the installer, release notes, and companion skills. The server source stays with [Cad Workflow Manager](https://dakshcwm.com/). See [LICENSE](LICENSE).
+This repository publishes the installer, release notes, and companion skills. The server source stays with [Cad Workflow Manager](https://dakshcwm.com/). See the [license](LICENSE), [terms and conditions](TERMS.md) and [privacy notice](PRIVACY.md).
 
 ## What you can ask it to do
 
@@ -57,19 +57,19 @@ Full steps, quiet-install switches, and how to remove the registration are in [I
 
 ## Settings
 
-The setup writes one configuration file beside the host:
+Open **CloudCAD AI MCP for SolidWorks Settings** from the Windows Start menu, or ask your assistant to run `open_settings`. The page opens locally in your browser.
 
-`%USERPROFILE%\CloudCadAi\SolidWorksMcp\appsettings.json`
+**Need help with your license?** Under **Installation Details**, check the license status and trial expiry, then select **Copy Install ID**. Send that ID privately to support. You can copy it even when the license service is offline.
 
-That folder is also `C:\Users\<your Windows user name>\CloudCadAi\SolidWorksMcp`, next to `CWM.SolidWorks.Mcp.Host.exe`.
+**Engineering memory** is on by default. It keeps project facts and notes on this PC. In Settings, choose the memory folder, change how notes are approved, or review proposed notes.
 
-**Find it.** Open File Explorer and paste `%USERPROFILE%\CloudCadAi\SolidWorksMcp` into the address bar. The file in that folder is `appsettings.json`.
+After changing settings, select **Save** and reload the MCP server in your client. You don't need to save or reload to copy the Install ID.
 
-**Change it.** Right-click `appsettings.json`, choose **Open with**, and pick Notepad (or another text editor). Change only the values in the tables below. Keep the braces, the quotes, and the commas. Save the file.
+### Configuration files
 
-The host reads the file when its process starts. After you save, reload MCP servers in Cursor, or restart Cursor. Restart Claude Desktop. Start a new Codex session so it launches the host again.
+The settings page saves your overrides in `%USERPROFILE%\CWM\SolidWorksMcp\appsettings.user.json` by default. These take precedence over the installed defaults in `%USERPROFILE%\CloudCadAi\SolidWorksMcp\appsettings.json`.
 
-The installed file is:
+The main installed defaults are:
 
 ```json
 {
@@ -159,9 +159,11 @@ Skills live in [skills/](skills/README.md). They teach the assistant how to driv
 
 The installer copies every published skill into Cursor, Codex, Claude Code, and an existing Claude Desktop Cowork space. Edit skills in the CloudCAD AI MCP for SolidWorks product. The product copies them into this repository.
 
-## Your files stay on this PC
+## Engineering review and privacy
 
-The host runs on your PC. Startup asks `https://www.cloudcadai.com/wp-json/cwm-mcp/v1` whether this install may run, and sends usage totals there. Tool traffic stays between the assistant and the local process. Configuration is the `appsettings.json` beside the installed exe. How to find and edit it is in [Settings](#settings). What leaves the PC is in [PRIVACY.md](PRIVACY.md).
+Back up your files before allowing changes. AI-generated models and calculations are not certified designs. Have a qualified person independently verify dimensions, tolerances, materials and safety before release or manufacture.
+
+The host runs locally and sends identifiers and usage data to the license service. Your AI client may send prompts, screenshots and other tool results to its provider. Check your organization's confidentiality requirements before connecting it to a project. See [PRIVACY.md](PRIVACY.md) for details.
 
 ## When the job has to run the same way every time
 
@@ -179,7 +181,9 @@ Use CloudCAD AI MCP for SolidWorks for the model that is open. Use Daksh CWM whe
 - [EXAMPLES.md](EXAMPLES.md) — prompts, units, write policy, tool profile
 - [FAQ.md](FAQ.md) — source, clients, privacy, versions
 - [skills/](skills/README.md) — companion skills
-- [PRIVACY.md](PRIVACY.md) — what stays on the PC
+- [LICENSE](LICENSE) — permitted use and restrictions
+- [TERMS.md](TERMS.md) — subscriptions, transfers, cancellations and refunds
+- [PRIVACY.md](PRIVACY.md) — local storage, licensing data and AI providers
 - [CHANGELOG.md](CHANGELOG.md) — what each public release contains
 - [SECURITY.md](SECURITY.md) — how to report a vulnerability
 
