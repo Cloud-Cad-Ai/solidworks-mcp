@@ -26,6 +26,8 @@ End with the check. Use the successful read from this chat that shows the value 
 
 If this chat has no successful write, do not write a file. Say which call failed. If two successful sequences disagree, keep the shorter one whose check passed.
 
+When someone later follows a stored procedure and a step fails, they should inspect the live model state before repeating the same write. Alternative API methods are allowed when the procedure step does not match the current geometry or bridge behavior.
+
 ## What to write
 
 The name is lowercase letters, digits, and hyphens, at most 64 characters. Do not use `solidworks`, `solidworks-api`, `solidworks-procedure`, or `mechanical-reasoner`.

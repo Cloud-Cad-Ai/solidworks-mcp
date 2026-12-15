@@ -7,7 +7,7 @@ description: "Create correct SolidWorks Hole Wizard holes (clearance, tapped bli
 
 Read `solidworks-bridge-tool-selection` first. Lengths are metres, angles radians. Verified on SOLIDWORKS 2026 by reading values back from the feature definition.
 
-Model every functional hole (clearance, tapped, dowel, counterbore, countersink) as a Hole Wizard feature, not an extruded cut. A cut stores only a cylinder. Hole Wizard stores the thread, class, tap drill, depths and cosmetic thread, so drawing callouts, hole tables, CAM and PDM read the real intent. Plain cuts are fine for slots, pockets, lightening holes and odd profiles.
+Use Hole Wizard when the hole needs thread data, tap drill, cosmetic thread, hole metadata, or drawing callouts (clearance, tapped, dowel, counterbore, countersink). A plain extruded or cut cylinder is fine for slots, pockets, lightening holes, simplified models, or specialty geometry when callouts do not matter. Direct API cuts and the `hole` named tool remain options when they fit.
 
 Enum values, argument arrays, thread and fit tables: [references/hole-data.md](references/hole-data.md).
 

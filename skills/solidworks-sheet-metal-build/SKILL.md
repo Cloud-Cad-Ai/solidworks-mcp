@@ -18,7 +18,7 @@ Confirm, or state as assumptions:
 - Relief type and ratio; corner treatment (butt, overlap, gap `g`).
 - Which dimensions are outer, and flange position. **Material Inside** (1) keeps the flange's outer face flush with the base edge, so outer size = base sketch. **Material Outside** (2) adds `t` beyond the base edge.
 
-Edge flanges need edge and sketch objects, which the bridge cannot pass. Ask for macro approval up front.
+Edge flanges historically needed edge and sketch objects the bridge could not pass as COM objects; macros remain the verified path for complex edge flanges. Probe with `invoke` on a throwaway part when a documented API call might work on your SOLIDWORKS version. Ask for macro approval before using macros.
 
 ## 2. Build order
 

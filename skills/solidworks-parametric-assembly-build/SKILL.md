@@ -18,11 +18,11 @@ Read the solidworks-bridge-tool-selection skill first for the exact calls.
 02_CAD/Equations/<PROJ>_GlobalVariables.txt, one per line: "Name"= value (mm), derived values as expressions of others. Include all positions along the main axis plus a motion variable (for a cylinder: StrokePos, 0 = retracted).
 
 ## 3. Parts: each about its own origin
-- Revolved-type parts: circles centred on origin on the Front plane, extrude along Z. No position dimensions needed.
+- Rotational parts: revolve, extrude, or another parametric strategy that matches the segment table; circles on the Front plane plus extrude is one option, not a rule.
 - Lugs and eyes: CreateSketchSlot centred on the pin at the origin, mid-plane extrude; extra plates on an offset ref plane; bore cut through all.
 - Boxes: corner rectangle at origin.
 - Pins and bearings: mid-plane extrude so they are symmetric about the eye.
-- The open part's features, equations, `rebuild`, `feature_errors`, `mass_properties`, and `save` with a full path are one batch. Then `CloseDoc`. Then `NewDocument`. Then `set_units`. `save_as` is not a batch step. Link the file (FilePath, LinkToFile, UpdateValuesFromExternalEquationFile) and Add2 one equation per driving dim inside that batch.
+- Pack features, equations, `rebuild`, `feature_errors`, `mass_properties`, and `save` with a full path in one batch when intermediate inspection is not needed. Otherwise split batches and read the model between them. After the part: `CloseDoc`, then `NewDocument`, then `set_units`. `save_as` is not a batch step. Link the file (FilePath, LinkToFile, UpdateValuesFromExternalEquationFile) and Add2 one equation per driving dim in the batch that writes equations.
 - Record each part's frame (which part axis is the main axis) in the README; mates depend on it.
 
 ## 4. Assembly
