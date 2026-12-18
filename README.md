@@ -59,11 +59,11 @@ Full steps, quiet-install switches, and how to remove the registration are in [I
 
 Open **CloudCAD AI MCP for SolidWorks Settings** from the Windows Start menu, or ask your assistant to run `open_settings`. The page opens locally in your browser.
 
-**Need help with your license?** Under **Installation Details**, check the license status and trial expiry, then select **Copy Install ID**. Send that ID privately to support. You can copy it even when the license service is offline.
+**Need help with your license?** Under **Installation Details**, check the license status and trial expiry. If support asks for your Install ID, select **Email Install ID**. That opens a draft to sales@cloudcadai.com with the ID filled in, and sends nothing until you send it. **Copy Install ID** is there if you would rather paste the ID yourself. You can copy it even when the license service is offline.
 
-**Engineering memory** is on by default. It keeps project facts and notes on this PC. In Settings, choose the memory folder, change how notes are approved, or review proposed notes.
+**Engineering memory** stays off until you turn it on in setup or in Settings. It keeps project facts and notes on this PC. In Settings, choose the memory folder, change how notes are approved, or review proposed notes.
 
-After changing settings, select **Save** and reload the MCP server in your client. You don't need to save or reload to copy the Install ID.
+After changing settings, select **Save** and reload the MCP server in your client. You don't need to save or reload to copy or email the Install ID.
 
 ### Configuration files
 

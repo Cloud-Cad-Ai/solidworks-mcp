@@ -8,7 +8,7 @@ The server reads and writes the SolidWorks session on that same computer. The in
 
 The host reads `appsettings.json` beside the installed executable. By default, it saves your settings in `%USERPROFILE%\CWM\SolidWorksMcp\appsettings.user.json`. Client registration edits the local MCP configuration for the clients you select. Skill installation copies files into existing skill folders.
 
-Engineering memory is enabled by default. It stores project facts and notes locally under `%LOCALAPPDATA%\CWM\Memory` unless you choose another folder. The host does not send those records to the license service.
+Engineering memory stays off until you turn it on in setup or in Settings. When it is on, it stores project facts and notes locally under `%LOCALAPPDATA%\CWM\Memory` unless you choose another folder. The host does not send those records to the license service.
 
 ## Your AI client and provider
 
@@ -24,7 +24,7 @@ The host contacts `https://www.cloudcadai.com/wp-json/cwm-mcp/v1` at startup and
 - **User SID:** the Windows security identifier of the account running the host, not the Windows user name.
 - **Install ID:** an identifier derived from the machine ID and user SID. It identifies one Windows account on one PC.
 
-The service uses these persistent identifiers to recognize the seat, check access and apply trial limits. It stores them with the license record, which can link the installation to billing customer and subscription IDs. They are not anonymous. **Copy Install ID** copies only the Install ID to your clipboard. It does not send a support request. Share it privately with support, not in a public issue.
+The service uses these persistent identifiers to recognize the seat, check access and apply trial limits. It stores them with the license record, which can link the installation to billing customer and subscription IDs. They are not anonymous. **Copy Install ID** copies only the Install ID to your clipboard. **Email Install ID** opens a draft to sales@cloudcadai.com that contains only that ID. Nothing is sent until you send the message yourself. Share the ID privately with support, not in a public issue.
 
 An eligible trial starts without a card. The service sets the trial length and the number of unpaid trials allowed per PC. For in-app subscriptions, Dodo Payments collects billing and payment details on its checkout page. The MCP host does not receive your card number. See [billing, renewals and refunds](TERMS.md#billing-renewals-and-refunds).
 

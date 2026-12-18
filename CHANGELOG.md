@@ -2,6 +2,7 @@
 
 ## 0.1.4
 
+- Engineering memory is off in setup unless you select it or pass `EnableMemory=1`. A later install keeps the choice already saved on this PC.
 - Installer `CWMSolidWorksMCPSetup.exe` for host 0.1.4.
 - Companion skills: `cad-design-orchestrator`, `concept-machine-visualizer`, `engineering-memory`, `mechanical-reasoner`, `set-material`, `solidworks`, `solidworks-api`, `solidworks-assembly-build`, `solidworks-bridge-tool-selection`, `solidworks-hole-wizard`, `solidworks-macro-fallback`, `solidworks-motion-mates`, `solidworks-parametric-assembly-build`, `solidworks-procedure`, `solidworks-sheet-metal-build`.
 ## 0.1.3

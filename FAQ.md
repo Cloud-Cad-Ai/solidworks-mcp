@@ -22,7 +22,7 @@ No. Install and upgrade are per-user, under `%USERPROFILE%\CloudCadAi\SolidWorks
 
 1. Sign in to the Windows account you use for SolidWorks MCP.
 2. Open **CloudCAD AI MCP for SolidWorks Settings** from the Start menu.
-3. Under **Installation Details**, select **Copy Install ID**. If your browser blocks copying, press **Ctrl+C** to copy the selected ID.
+3. Under **Installation Details**, select **Email Install ID**. That opens a draft to sales@cloudcadai.com with the ID filled in. Nothing is sent until you send the message. **Copy Install ID** is there if you would rather paste the ID yourself. If your browser blocks copying, press **Ctrl+C** to copy the selected ID.
 
 Send the ID privately to support. You don't need to send your Windows identifiers, license file, or settings page URL. The page also shows your license status and the trial expiry in UTC when available.
 
