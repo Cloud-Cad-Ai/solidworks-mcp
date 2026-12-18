@@ -29,12 +29,12 @@ Record each part's frame (which part axis is the main axis) in the README; mates
 
 ## 3. Parts
 Choose methods whose result can be predicted by hand, so a volume check can locate any error:
-- **Rotational and prismatic parts**: revolve, extrusion, sweep, loft, or another method that matches the intent. For full-turn shafts and similar, the mid-plane full-turn recipe in `solidworks-bridge-tool-selection` is a known-good option on English 2026–2027; compare volume and surface area, because volume can match while a revolve is still open inside. Expected volume for stepped shafts = Σ π/4·(D²−d²)·L when that model applies.
+- **Revolved parts** (shafts, caps, spacers, simplified bearings and seals): one closed half-profile from the segment table, revolved once. Expected volume = Σ π/4·(D²−d²)·L.
 - **Prismatic parts**: sketches centred on the origin, mid-plane extrudes where symmetric, so few position dimensions are needed.
-- **Repeated features**: one seed plus a pattern, mirror, or multiple sketch contours when that matches the layout; expected change = n × one instance when the geometry repeats.
+- **Repeated features**: one seed feature plus a pattern; expected change = n × one instance.
 - **Standard geometry** (involute tooth spaces, keyways, bolt circles, holes on a PCD): generate the sketch points or batch steps from the design state with a small script rather than placing them by hand; reuse the script across parts and jobs.
 - One feature per design intent, renamed after it (`Keyway_K3`, `CoverBolts_10xM6`), so a failing feature is identifiable by name.
-- After each part, compare `mass_properties` (volume, surface area, centre of gravity) and `feature_errors` against expectations from the design state. For analytical revolved or extruded solids, 0.5% on volume and surface area is a useful default; use tighter limits when the job requires them. Density from mass ÷ volume checks material. `save` with a full path. Batch steps when arguments are known; inspect between steps when the next decision depends on the model. If a later feature fails, re-check this body before changing that feature.
+- `mass_properties` is a step in the part batch. Compare volume and centre of gravity in the batch result. After the part: `feature_errors` in that batch, volume within 0.5%, density from mass ÷ volume, custom properties set, `save` with a full path as a step.
 - Do not put `CloseDoc` and `NewDocument` in the same batch. `CloseDoc` is the next call after you accept the batch result. `NewDocument` is its own call.
 - Overlapping features (bosses running into each other, a sliver left by a cut) are a design conflict: stop and report the proposed change so the design state and documents are updated, instead of quietly resizing in CAD.
 - Simplified stand-ins for purchased parts: list them with the interference they will cause, and replace them with supplier models when those arrive.

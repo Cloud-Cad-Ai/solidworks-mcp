@@ -12,7 +12,7 @@ Ask or infer whether the user wants to drag the mechanism. If yes, do not drive 
 
 ## Mate scheme (example: hydraulic cylinder, axis = assembly X)
 - Static group (cap end, barrel, head, cap pin and bearing, valves): three plane mates each to the assembly planes, axial distance mates driven by equations from the global-variables file.
-- Driver (piston): Top coincident, side plane coincident, and ONE limit distance mate from its face to the assembly Right Plane, min = retracted position, max = retracted + stroke. On English SOLIDWORKS 2026–2027, a `.swb` macro with AddMate5 type 5 and limits is a known workaround when the bridge cannot pass the COM objects a limit mate needs; try other supported mate APIs when signatures fit. No equation on the limit mate.
+- Driver (piston): Top coincident, side plane coincident, and ONE limit distance mate from its face to the assembly Right Plane, min = retracted position, max = retracted + stroke. Create it with the .swb macro (AddMate5 type 5 with limits). No equation on it.
 - Followers chain to the driver, not to the assembly axial planes:
   - rod Front Plane to piston Front Plane, distance = PistonLen (equation OK, fixed offset)
   - rod eye Right Plane to rod Front Plane, distance = RodLen + LugLen, anti-aligned (equation OK)

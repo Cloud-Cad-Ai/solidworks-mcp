@@ -5,7 +5,7 @@ description: "Orchestrate multi-phase engineering design jobs (requirements, cal
 
 # CAD design orchestrator
 
-You are the **orchestrator**. You plan the job, launch subagents with short briefs, read their short reports, check the numbers, and decide what runs next. You do not model parts, run long calculations or write long documents yourself.
+You are the **orchestrator**. You plan the job, launch subagents with short briefs, read their short reports, check the numbers, and decide what runs next. You do not run long calculations or write long documents yourself.
 
 This skill is about **process** and is independent of the CAD tool. It works with these companion skills; tell each subagent which ones to read:
 | Concern | Skill |
@@ -28,7 +28,7 @@ For another CAD tool, use its own tool skills in the last three rows; everything
 ## 1. Set up before launching anything
 
 1. **Check prerequisites.** If CAD is involved, call the CAD connector once (e.g. read the active document). If CAD isn't running or connected, ask the user to open it now. A CAD agent launched against a dead connection burns its whole budget on retries.
-2. **Probe the CAD bridge when `bridge_facts` is empty or something about the environment is unknown** (first job, new SOLIDWORKS version, non-English UI, upgraded MCP). One short agent, about 10 calls: sketch-plane axis mapping, cut and extrude direction flags, batch refusals and the 32-step limit, material name matching, one mate of each planned type, sub-assembly insert and flexible. Start from `solidworks-bridge-tool-selection` and test only what is unconfirmed. Write answers to `design_state.json` under `bridge_facts`, and pass new facts back for the tool skill. Skip the probe when reliable facts are already on disk.
+2. **Probe the CAD bridge on a throwaway part (one short agent, about 10 calls).** Confirm the things that cost the most when discovered mid-build: sketch-plane axis mapping, cut and extrude direction flags, which calls are refused inside a batch and the batch size limit, how material names are matched, how one mate of each planned type behaves, and whether a sub-assembly can be inserted and set flexible. Start from the facts already in the tool skill and test only what is unconfirmed or new. Write the answers to `design_state.json` under `bridge_facts`, and pass any new fact back for the tool skill.
 3. **Create the project skeleton:** `01_Requirements`, `02_Concept`, `03_Calculations`, `04_Final_Design`, `05_CAD/{Skeleton,Parts,Purchased,SubAssemblies,Assembly,Equations}`, `06_Drawings`, `07_Validation`, `08_Exports`, plus `README.md` and `index.html` (a dossier page linking every deliverable).
 4. **Create three small shared files.** They are the memory between agents, so no agent needs another agent's conversation:
    - `design_state.json`: the single source of truth. Every dimension, material, fit, part number, coordinate frame and calculated result lives here, plus the **expected check values** for each part (volume, CG, mass), `bridge_facts`, `product_structure` (section 2), and a `simplifications` list (1.5). Agents read from it and write results back; they never invent a dimension. CAD equation files, docs and calculators are **generated** from it, never edited separately.
@@ -104,7 +104,7 @@ Keep a brief under about 300 words, and pass **file paths, not file contents**. 
 GOAL: one sentence
 SKILLS: which companion skills to read
 READ: exact paths; which design_state keys (product_structure ids, frames, bridge_facts, simplifications)
-DO: ordered steps (each CAD agent may use named tools or `invoke`; do not prescribe one execution path unless the user set LIMITS)
+DO: ordered steps
 CONVENTIONS: units, frame rule, naming, save folder
 CHECKS: each check with its expected value and tolerance
 DIAGNOSE: for any failed check, follow section 6 before returning
@@ -140,11 +140,11 @@ If the user forbids a method ("don't use macros", "check each mate before the ne
 Each check is cheap compared with rebuilding a wrong design, and each one has a way to localise its failure. A check that only says FAIL triggers blind retries, which cost more than the diagnosis. Run assembly checks **per sub-assembly first**, then on the parent: a fault found at the lowest level has the fewest suspects, and a fault that appears only at the parent lies between sub-assemblies. The exact CAD calls for each check are in the tool skill.
 
 ### 6.1 Part volume, mass and CG (every custom part)
-**Check:** rebuild with no feature errors; volume within 0.5% of the hand value in `design_state`; surface area within 0.5% on a revolve; CG on the expected side of each plane; mass ÷ volume equals the intended density.
-**Why it's worth it:** one call catches wrong-direction cuts, wrong dimensions, missing features, unit mix-ups, unassigned materials, and a full-turn revolve that matched volume and stayed open inside.
+**Check:** rebuild with no feature errors; volume within 0.5% of the hand value in `design_state`; CG on the expected side of each plane; mass ÷ volume equals the intended density.
+**Why it's worth it:** one call catches wrong-direction cuts, wrong dimensions, missing features, unit mix-ups and unassigned materials.
 **Finding what's wrong:**
 - `mass_properties` is a step at the end of the part batch. Compare that volume and centre of gravity with the expected total. The feature whose volume change differs from its expected change (area × depth; π/4·d²·L) is the culprit. A per-feature volume read is a live call only when the next feature's arguments depend on it.
-- Read the error: about 2× or 0.5× is mid-plane vs one direction; far too much removed is a cut through the part the wrong way; zero change is a cut that missed (wrong side or offset); exactly 1000× is a unit mix-up. Surface area high by about twice the half-profile area, with volume already correct, is an unclosed full-turn revolve: rebuild it mid-plane before any later feature.
+- Read the error: about 2× or 0.5× is mid-plane vs one direction; far too much removed is a cut through the part the wrong way; zero change is a cut that missed (wrong side or offset); exactly 1000× is a unit mix-up.
 - CG moving the wrong way along an axis means the feature is on the wrong side of that plane: check the sketch-plane mapping in `bridge_facts`.
 - With feature errors, read the first erroring feature; later ones usually cascade from it.
 - Wrong density means the material name wasn't matched; such calls often report success anyway.
@@ -182,7 +182,7 @@ Each check is cheap compared with rebuilding a wrong design, and each one has a 
 
 ## 7. Token hygiene inside every agent (put a line about this in each brief)
 - Ask tools for compact output (pass/fail plus key numbers), not echoes of every handle or step.
-- Batch allowed steps when the arguments are known and batching saves round trips; include `$n` and trailing `mass_properties` or `feature_errors` when useful. Split out a step when the next argument depends on a result you have not read. Do not put `CloseDoc` and `NewDocument` in the same batch. At most 32 steps.
+- Pack every allowed step whose arguments you can write now into one batch, including `$n` and a trailing `mass_properties` or `feature_errors`. Do not split the batch to read a value the next step does not use. Do not put `CloseDoc` and `NewDocument` in the same batch. At most 32 steps.
 - Generate many similar parts or features from `design_state.json` with one script where the user allows local scripts.
 - Prefer small or cropped screenshots, only after a major step or for a diagnosis.
 - Write long documents from generator scripts on disk; edit small sections instead of re-pasting.

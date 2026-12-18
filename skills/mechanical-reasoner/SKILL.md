@@ -116,7 +116,7 @@ This applies to **corrected results** as much as to changed requirements: when a
 
 Target this path: engineering requirement -> validated design state -> geometry intent -> CAD operations. Model after the numbers are settled; geometry built on unvalidated sizes gets rebuilt.
 
-Select the execution method by engineering intent, required parameter control, reliability, and efficiency. Check the tool list rather than assuming a tool by its name. Engineering primitives, named modelling tools, and direct API calls are all valid. Do not rank them by how abstract they are. For SolidWorks, modelling guidance is in `solidworks-assembly-build` and bridge behavior is in `solidworks-bridge-tool-selection`.
+Use the highest-level tool that actually exists in this session, and check the tool list rather than assuming a tool by its name: engineering primitives if a connector provides them, then named modelling tools, then raw API calls only when nothing named covers the intent. For SolidWorks, the modelling method is in `solidworks-assembly-build` and the working calls and known failures are in `solidworks-bridge-tool-selection`.
 
 Write geometry intent so that it can be checked: each part's expected volume and mass from the design state, each feature tied to one design intent, and each interface (bore, fit, mating face) named, so validation can compare the realized model with the intent.
 

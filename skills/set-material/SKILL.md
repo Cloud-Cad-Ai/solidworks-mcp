@@ -30,7 +30,7 @@ When the body must be judged, `mass_properties`: Mass ÷ Volume should equal the
 
 If the check fails, stop and name the step that failed, then try the nearest library name. Do not search the API.
 
-## Confirmed limits
+## Avoid
 
-- On this bridge, `invoke` → `GetMaterialPropertyName2` failed with DISP_E_TYPEMISMATCH (second argument is `ref string`). Use `model`, `extract_part_data`, or `mass_properties` for read-back instead. Other material APIs through `invoke` are allowed when signatures convert.
+- Don't read the material back with `invoke` → `GetMaterialPropertyName2`. Its second parameter is a `ref string`, which `invoke` can't pass, so the call fails with DISP_E_TYPEMISMATCH.
 - Setting the material doesn't save the file. Save only if the user asks, or as part of a build that saves each part.

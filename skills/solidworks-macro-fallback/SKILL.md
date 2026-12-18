@@ -5,7 +5,7 @@ description: "Use when a SolidWorks API call through the MCP bridge needs a COM 
 
 # Macro fallback for calls the bridge cannot make
 
-The list of **confirmed** bridge limits is in `solidworks-bridge-tool-selection`. An operation that has not been tested successfully is not the same as unsupported. This skill is the workaround for calls that still need COM object arguments: a text macro run through the legacy RunMacro. It is not a mandatory substitute for `invoke` on routine geometry.
+The list of calls the bridge cannot make is in `solidworks-bridge-tool-selection`. This skill is the workaround: a text macro run through the legacy RunMacro.
 
 ## Ask first
 Macros run code inside the user's SolidWorks, are hard to verify through the bridge, and have failed with type-mismatch errors in real runs. Before writing one:
