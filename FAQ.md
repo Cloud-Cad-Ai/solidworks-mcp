@@ -50,4 +50,4 @@ Skills are added in the CloudCAD AI MCP for SolidWorks product as `skill/<name>/
 
 ## Which version is this?
 
-The host version packaged today is `0.1.5`. The changelog in this repository tracks what each public release contains.
+The host version packaged today is `0.1.6`. The changelog in this repository tracks what each public release contains.
